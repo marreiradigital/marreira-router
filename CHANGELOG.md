@@ -13,6 +13,9 @@ or operator can see do not need a line.
 ### Added
 - **`MR_REDE_EDGE`**: the name of the Traefik Docker network used by `docker-compose.edge.yml` (it was fixed as `edge`), so a server
   whose Traefik network is called `proxy`, for example, gets the zero-downtime deploy too. Empty keeps `edge`.
+- **The installer passes the server extras along**: `scripts/instalar.sh` now writes `MR_COMPOSE_EXTRA`, `MR_REDE_EDGE` and
+  `MR_SUBREDE` into the `.env.prod` it creates (rejecting values with anything but file, network and subnet characters), so a
+  server with Traefik or without a free Docker address block installs with one command.
 - **Search, Image and Video tabs in the Simulator**: send a query, an image prompt or a video prompt through the real router, with
   the key you pick, and see the sources, the picture or the video (it follows the job by itself and plays the file when it is
   done), plus the account that served and the time. They spend from the key's budget and show up in Requests.

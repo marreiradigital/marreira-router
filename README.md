@@ -49,7 +49,9 @@ bash scripts/instalar.sh
 
 The script asks for the public address (use `http://localhost:20140` to try it locally), generates the database password
 and the vault master key in `.env.prod`, builds the images, applies the migrations, starts the app and prints the
-**first access** link. Without a terminal: `MR_URL_PUBLICA=https://router.example.com bash scripts/instalar.sh`.
+**first access** link. Without a terminal: `MR_URL_PUBLICA=https://router.example.com bash scripts/instalar.sh`. On a server with
+Traefik (see [Production](#production)), the same variables of the `.env.prod` can come along: `MR_COMPOSE_EXTRA`, `MR_REDE_EDGE`
+and `MR_SUBREDE`.
 
 There is no default password. The first access link carries a single-use token; that is where the owner account is
 created, along with the recovery codes and the authenticator app.

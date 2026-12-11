@@ -8,6 +8,8 @@
 # usado como está, nunca regravado (a chave-mestra dele é a que abre as credenciais guardadas).
 #
 # Variáveis: MR_URL_PUBLICA, MR_PORTA (20140), MR_PROXIES_CONFIAVEIS (1 com https, 0 com http), ENV_FILE (.env.prod).
+# Servidor com Traefik e/ou sem bloco de endereço livre no Docker (ver "Produção" no README): MR_COMPOSE_EXTRA (arquivos de
+# compose extras, separados por espaço), MR_REDE_EDGE (nome da rede do Traefik) e MR_SUBREDE (sub-rede fixa) vão para o .env.prod.
 set -euo pipefail
 
 APP_DIR="${APP_DIR:-$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)}"
@@ -42,6 +44,16 @@ else
   [[ "$url" =~ ^https?://[A-Za-z0-9.-]+(:[0-9]{1,5})?$ ]] || falha "invalid address: '$url' (expected https://host, with no path)." "endereço inválido: '$url' (o esperado é https://host, sem caminho)."
   proxies="${MR_PROXIES_CONFIAVEIS:-$([[ "$url" == https://* ]] && echo 1 || echo 0)}"
 
+  extras="${MR_COMPOSE_EXTRA:-}"
+  rede_edge="${MR_REDE_EDGE:-}"
+  subrede="${MR_SUBREDE:-}"
+  # Só caracteres de nome de arquivo, de rede e de sub-rede: o valor entra num sed e num arquivo que o bash lê.
+  for valor in "$extras" "$rede_edge" "$subrede"; do
+    [[ "$valor" =~ ^[A-Za-z0-9._/:\ -]*$ ]] || falha "invalid value in MR_COMPOSE_EXTRA, MR_REDE_EDGE or MR_SUBREDE: '$valor'." "valor inválido em MR_COMPOSE_EXTRA, MR_REDE_EDGE ou MR_SUBREDE: '$valor'."
+  done
+  # Vários arquivos vão entre aspas (o .env.prod aceita espaço só assim); vazio continua vazio.
+  if [[ -n "$extras" ]]; then extras="\"$extras\""; fi
+
   umask 077
   # Grava num arquivo à parte e só então troca: interrompido no meio, não sobra um .env.prod pela metade.
   sed -e "s|^POSTGRES_PASSWORD=.*|POSTGRES_PASSWORD=$(hexadecimal 24)|" \
@@ -49,6 +61,9 @@ else
     -e "s|^MR_URL_PUBLICA=.*|MR_URL_PUBLICA=$url|" \
     -e "s|^MR_PROXIES_CONFIAVEIS=.*|MR_PROXIES_CONFIAVEIS=$proxies|" \
     -e "s|^MR_PORTA=.*|MR_PORTA=${MR_PORTA:-20140}|" \
+    -e "s|^MR_COMPOSE_EXTRA=.*|MR_COMPOSE_EXTRA=$extras|" \
+    -e "s|^MR_REDE_EDGE=.*|MR_REDE_EDGE=$rede_edge|" \
+    -e "s|^MR_SUBREDE=.*|MR_SUBREDE=$subrede|" \
     .env.prod.example >"$ENV_FILE.novo"
   mv "$ENV_FILE.novo" "$ENV_FILE"
   t "Created $ENV_FILE. Keep a copy of MR_MASTER_KEY OFF this server: without it, not even a backup opens the accounts' credentials." \

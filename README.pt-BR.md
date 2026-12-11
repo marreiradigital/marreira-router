@@ -49,7 +49,8 @@ bash scripts/instalar.sh
 
 O script pergunta o endereço público (use `http://localhost:20140` para testar na sua máquina), gera a senha do banco e a
 chave-mestra do cofre no `.env.prod`, constrói as imagens, aplica as migrações, sobe a app e mostra o link do **primeiro
-acesso**. Sem terminal: `MR_URL_PUBLICA=https://router.exemplo.com bash scripts/instalar.sh`.
+acesso**. Sem terminal: `MR_URL_PUBLICA=https://router.exemplo.com bash scripts/instalar.sh`. Em servidor com Traefik (veja
+[Produção](#produção)), as mesmas variáveis do `.env.prod` podem ir junto: `MR_COMPOSE_EXTRA`, `MR_REDE_EDGE` e `MR_SUBREDE`.
 
 Não existe senha padrão. O link do primeiro acesso leva um token de uso único; é lá que nasce a conta de proprietário, já
 com os códigos de recuperação e o app autenticador.
