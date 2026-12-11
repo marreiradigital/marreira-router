@@ -238,8 +238,8 @@ completas. Nenhum segredo é versionado.
 stream sem bufferizar; no nginx, `proxy_buffering off` e `proxy_read_timeout 600s` (raciocínio longo). Com um proxy na
 frente, `MR_PROXIES_CONFIAVEIS=1`.
 
-Com **Traefik numa rede Docker externa chamada `edge`**, ponha `MR_COMPOSE_EXTRA=docker-compose.edge.yml` no `.env.prod`: a
-app entra na rede com o nome `mrouter-app`, o Traefik aponta para `http://mrouter-app:20140`, e o deploy não tem queda (a
+Com **Traefik numa rede Docker externa chamada `edge`** (outro nome vai em `MR_REDE_EDGE`), ponha
+`MR_COMPOSE_EXTRA=docker-compose.edge.yml` no `.env.prod`: a app entra na rede com o nome `mrouter-app`, o Traefik aponta para `http://mrouter-app:20140`, e o deploy não tem queda (a
 versão nova sobe antes como ponte, com o mesmo nome, e sai depois da troca). Docker sem bloco de endereço livre
 (`all predefined address pools have been fully subnetted`): acrescente `docker-compose.subrede.yml` e escolha a sub-rede em
 `MR_SUBREDE`.

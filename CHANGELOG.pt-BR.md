@@ -11,6 +11,8 @@ usuário ou operador enxergue não precisam de linha.
 ## [Não publicado]
 
 ### Adicionado
+- **`MR_REDE_EDGE`**: o nome da rede Docker do Traefik usada pelo `docker-compose.edge.yml` (era fixo, `edge`), para que um
+  servidor cuja rede do Traefik se chama `proxy`, por exemplo, também tenha o deploy sem queda. Vazio mantém `edge`.
 - **Abas Busca, Imagem e Vídeo no Simulador**: mande uma consulta, uma descrição de imagem ou de vídeo pelo roteador de
   verdade, com a chave escolhida, e veja as fontes, a figura ou o vídeo (ele acompanha o job sozinho e toca o arquivo quando
   fica pronto), além da conta que serviu e o tempo. Gastam do orçamento da chave e aparecem em Requisições.

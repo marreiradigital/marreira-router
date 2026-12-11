@@ -239,8 +239,8 @@ secret is versioned.
 forwards streams without buffering; in nginx, `proxy_buffering off` and `proxy_read_timeout 600s` (long reasoning). With one
 proxy in front, `MR_PROXIES_CONFIAVEIS=1`.
 
-With **Traefik on an external Docker network called `edge`**, set `MR_COMPOSE_EXTRA=docker-compose.edge.yml` in `.env.prod`:
-the app joins the network as `mrouter-app`, Traefik points to `http://mrouter-app:20140`, and the deploy has no downtime (the
+With **Traefik on an external Docker network called `edge`** (another name goes in `MR_REDE_EDGE`), set
+`MR_COMPOSE_EXTRA=docker-compose.edge.yml` in `.env.prod`: the app joins the network as `mrouter-app`, Traefik points to `http://mrouter-app:20140`, and the deploy has no downtime (the
 new version comes up first as a bridge with the same name and leaves after the swap). If Docker has no free address block
 (`all predefined address pools have been fully subnetted`), add `docker-compose.subrede.yml` and choose the subnet in `MR_SUBREDE`.
 

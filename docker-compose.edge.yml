@@ -1,6 +1,7 @@
-# Servidor com Traefik numa rede Docker externa `edge`: a app entra nela com o nome `mrouter-app`, e a rota
-# do Traefik aponta para http://mrouter-app:20140. Não muda nada do resto (a porta em 127.0.0.1 continua, é por ela
-# que o deploy faz o health check). Liga pelo .env.prod do servidor: MR_COMPOSE_EXTRA=docker-compose.edge.yml
+# Servidor com Traefik numa rede Docker externa (por padrão `edge`; outro nome em MR_REDE_EDGE no .env.prod, por exemplo
+# `proxy`): a app entra nela com o nome `mrouter-app`, e a rota do Traefik aponta para http://mrouter-app:20140. Não muda
+# nada do resto (a porta em 127.0.0.1 continua, é por ela que o deploy faz o health check). Liga pelo .env.prod do
+# servidor: MR_COMPOSE_EXTRA=docker-compose.edge.yml
 services:
   app:
     networks:
@@ -17,3 +18,4 @@ services:
 networks:
   edge:
     external: true
+    name: ${MR_REDE_EDGE:-edge}
